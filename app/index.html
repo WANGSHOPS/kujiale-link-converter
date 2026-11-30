@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="将酷家乐效果图/全景链接转换为对应的酷家乐源方案链接。"
+    />
+    <meta name="theme-color" content="#176b53" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="酷家乐链接" />
+    <title>酷家乐效果图 → 源文件</title>
+    <link rel="manifest" href="manifest.webmanifest?v=3" />
+    <link rel="icon" href="icons/avatar-192.png" type="image/png" />
+    <link rel="apple-touch-icon" href="icons/avatar-192.png" />
+    <link rel="stylesheet" href="styles.css?v=3" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="hero">
+        <div class="brand-mark">
+          <img src="icons/avatar-512.png" alt="小程序头像" />
+        </div>
+        <div>
+          <p class="eyebrow">KUJIALE LINK TOOL</p>
+          <h1>效果图链接转源文件</h1>
+          <p class="subtitle">
+            粘贴酷家乐效果图或 3D 全景链接，自动生成对应源方案地址。
+          </p>
+        </div>
+        <button class="install-button" id="install-button" type="button" hidden>
+          安装到桌面
+        </button>
+      </header>
+
+      <section class="panel input-panel" aria-labelledby="input-title">
+        <div class="section-heading">
+          <div>
+            <p class="step">01 · 输入</p>
+            <h2 id="input-title">效果图链接</h2>
+          </div>
+          <span class="privacy-badge">本地处理 · 不上传</span>
+        </div>
+
+        <label class="sr-only" for="effect-url">酷家乐效果图链接</label>
+        <textarea
+          id="effect-url"
+          rows="4"
+          spellcheck="false"
+          autocomplete="off"
+          placeholder="https://pano.kujiale.com/cloud/design/3FO37T2Y45MO/show?..."
+        ></textarea>
+
+        <div class="actions">
+          <button class="primary-button" id="convert-button" type="button">
+            生成源文件链接
+          </button>
+          <button class="secondary-button" id="paste-button" type="button">
+            粘贴
+          </button>
+          <button class="text-button" id="clear-button" type="button">
+            清空
+          </button>
+        </div>
+        <p class="field-hint">
+          支持 `pano.kujiale.com/cloud/design/方案ID/show` 等链接，也支持粘贴多条链接。
+        </p>
+      </section>
+
+      <section
+        class="panel result-panel"
+        id="result-panel"
+        aria-live="polite"
+        aria-labelledby="result-title"
+      >
+        <div class="section-heading">
+          <div>
+            <p class="step">02 · 结果</p>
+            <h2 id="result-title">源方案链接</h2>
+          </div>
+          <span class="status-pill" id="result-status">等待输入</span>
+        </div>
+
+        <div class="empty-state" id="empty-state">
+          <div class="empty-icon" aria-hidden="true">↗</div>
+          <p>转换结果会显示在这里</p>
+          <span>不会修改或上传酷家乐方案</span>
+        </div>
+
+        <div class="result-list" id="result-list" hidden></div>
+
+        <div class="error-box" id="error-box" role="alert" hidden></div>
+      </section>
+
+      <section class="panel history-panel" id="history-panel" hidden>
+        <div class="section-heading compact">
+          <div>
+            <p class="step">最近记录</p>
+            <h2>快速再次打开</h2>
+          </div>
+          <button class="text-button" id="clear-history-button" type="button">
+            清除
+          </button>
+        </div>
+        <div class="history-list" id="history-list"></div>
+      </section>
+
+      <footer>
+        <p>
+          仅生成链接，不绕过酷家乐的访问权限。私有或已关闭分享的方案仍可能需要方案所有者授权。
+        </p>
+      </footer>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="converter.js?v=3"></script>
+    <script src="app.js?v=3"></script>
+  </body>
+</html>

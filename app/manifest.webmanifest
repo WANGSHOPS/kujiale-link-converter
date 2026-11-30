@@ -1,0 +1,32 @@
+{
+  "name": "酷家乐效果图转源文件",
+  "short_name": "酷家乐链接",
+  "description": "将酷家乐效果图或全景链接转换为对应源方案链接。",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f4f6f2",
+  "theme_color": "#176b53",
+  "icons": [
+    {
+      "src": "icons/avatar-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/avatar-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/avatar-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
