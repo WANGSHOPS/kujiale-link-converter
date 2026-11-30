@@ -1,16 +1,16 @@
 "use strict";
 
-const CACHE_NAME = "kujiale-link-v2";
+const CACHE_NAME = "kujiale-link-v3";
 const APP_SHELL = [
   "./",
   "./index.html",
-  "./styles.css",
-  "./converter.js",
-  "./app.js",
-  "./manifest.webmanifest",
-  "./icons/icon-192.png",
-  "./icons/icon-512.png",
-  "./icons/icon-maskable-512.png",
+  "./styles.css?v=3",
+  "./converter.js?v=3",
+  "./app.js?v=3",
+  "./manifest.webmanifest?v=3",
+  "./icons/avatar-192.png",
+  "./icons/avatar-512.png",
+  "./icons/avatar-maskable-512.png",
 ];
 
 self.addEventListener("install", (event) => {
